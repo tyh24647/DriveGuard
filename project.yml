@@ -1,0 +1,69 @@
+name: DriveGuard
+options:
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_HARDENED_RUNTIME: YES
+    CURRENT_PROJECT_VERSION: "5"
+    MARKETING_VERSION: "0.5"
+    GENERATE_INFOPLIST_FILE: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  DriveGuard:
+    type: application
+    platform: macOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.tyh24647.DriveGuardLab
+        INFOPLIST_KEY_LSUIElement: YES
+        INFOPLIST_KEY_CFBundleDisplayName: DriveGuard Lab
+        ENABLE_APP_SANDBOX: NO
+    sources:
+      - Mac/App
+      - Mac/Shared
+      - path: worker.py
+        buildPhase: resources
+      - path: session.py
+        buildPhase: resources
+      - path: write_lab.py
+        buildPhase: resources
+      - path: journal.py
+        buildPhase: resources
+      - path: bridge.py
+        buildPhase: resources
+      - path: lab.py
+        buildPhase: resources
+    dependencies:
+      - target: DriveGuardControl
+        embed: true
+  DriveGuardControl:
+    type: app-extension
+    platform: macOS
+    sources:
+      - Mac/Widget
+      - Mac/Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.tyh24647.DriveGuardLab.Control
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+        ENABLE_APP_SANDBOX: YES
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) CONTROL_WIDGET"
+    info:
+      path: Mac/Widget/Info.plist
+      properties:
+        CFBundleDisplayName: DriveGuard Lab
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+schemes:
+  DriveGuard:
+    build:
+      targets:
+        DriveGuard: all
