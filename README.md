@@ -1,3 +1,5 @@
+![DriveGuard — Reconnect your drive. Skip the restart.](docs/assets/branding/driveguard-banner.png)
+
 # DriveGuard 0.5
 
 DriveGuard is an experimental macOS storage lab. It combines a persistent disk-image connection, a writable APFS shadow and a small redo journal. The experiment asks whether an open client can survive loss of its backing storage and recover an interrupted write without changing a previous session.
